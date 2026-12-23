@@ -1,14 +1,16 @@
-# BikeFit Lab · Motion Studio V0.3
-Independent static web app for cycling 2D movement analysis. Built from the V0.2 prototype and MediaPipe Tasks Vision 0.10.21 (Apache-2.0). No backend, API key or build step.
+# BikeFit Lab · Motion Studio V1.0
 
-## Start
-- Open GitHub Settings → Pages → Deploy from a branch → main → /(root) → Save.
-- Once deployed, open the Pages URL. Use Demo testen to explore synthetic data, or select a real 15–30 s side-view video (MP4/H.264 recommended).
-- Select visible body side and start the analysis. MediaPipe JS, WASM and model are downloaded from external CDNs. Video frames are processed in the browser.
-- Save an actual measurement locally, then analyse a second video on the same bike and side to compare. JSON export includes individual samples and setup. Demo results cannot be saved as real measurements.
+[Web-App öffnen](https://stoni1971.github.io/bikefit-lab/)
 
-## Limits
-2D projected angles depend on camera perspective and landmark confidence. The maximum knee extension is not a measured bottom-dead-centre angle. No validated fit targets or automatic hardware changes. Not a substitute for a professional fit. Local browser storage is not synchronised. Synthetic demo is not an AI result.
+Statische browserbasierte Bike-Fitting-Anwendung für Rennrad, Gravel und MTB. Basis: BikeFit Lab V0.3 und [MediaPipe Tasks Vision 0.10.21](https://github.com/google-ai-edge/mediapipe) (Apache-2.0). Kein Backend, API-Schlüssel oder Build-Schritt.
 
-## Basis
-[MediaPipe](https://github.com/google-ai-edge/mediapipe) — Apache-2.0. Model: Pose Landmarker Full float16, v1.
+## Nutzung
+1. Seitliche Aufnahme auf dem Trainer erstellen (15–30 s; MP4/H.264 empfohlen). Sichtbare Körperseite, Bike und gewünschten Analysebereich wählen.
+2. KI-Analyse starten. Bibliothek, WASM und Full Pose Landmarker (float16 v1) werden von externen Servern geladen. Videobilder bleiben im Browser.
+3. Messübersicht, Erkennungsquote je Winkel, Einzelbilder und Verlauf prüfen. Bei weniger als 50 % bzw. weniger als 12 brauchbaren Bildern pro Winkel erscheint kein Gesamtmesswert. Knie-Maximum und 95. Perzentil sind getrennt ausgewiesen.
+4. Setup, Notizen und Messung speichern. Später eine weitere Aufnahme mit derselben Körperseite und Perspektive vergleichen. Persönliche Sollbereiche können aus einem professionellen Fitting manuell hinterlegt werden.
+5. Berichte über den Browser drucken oder als PDF sichern. Messungen als JSON exportieren oder auf einem anderen Gerät importieren. JSON-Backup umfasst die Messhistorie; persönliche Sollbereiche sind gerätebezogen.
+6. Demo-Modus nutzt rein synthetische Zahlen und eine schematische Animation. Demo kann nicht als echte Messung gespeichert oder importiert werden.
+
+## Datenschutz und Grenzen
+Lokale Speicherung ist nicht geräteübergreifend. Die öffentlichen App-Dateien enthalten keine Videos oder gemessenen Personendaten. Externe CDN-Dienste erhalten normale Verbindungsdaten. Die 2D-Winkel hängen von Kamera, Perspektive, Körperpunkten und Bewegung ab. Die Erkennungsquote ist keine Genauigkeitsgarantie. Knie-Maximum ist keine exakte Pedalposition. Keine klinische Validierung, automatische mm-Korrektur oder universelle Sollwinkel. Reale Videoanalyse muss noch mit geeigneten Aufnahmen und iPhone geprüft werden.
